@@ -1,41 +1,9 @@
 
 import { Link } from 'react-router-dom';
-import { FiEdit3, FiArrowUpRight, FiClock } from 'react-icons/fi';
+import { FiEdit3, FiArrowUpRight, FiClock, FiBookOpen } from 'react-icons/fi';
 
+import articles from '../data/articles';
 import '../css/Blogs.css';
-
-const articles = [
-  {
-    id: 1,
-    category: 'Press Freedom',
-    title: 'The Role of Journalism in Strengthening Democracy',
-    excerpt:
-      'An exploration of how independent journalism contributes to accountability, transparency and informed communities.',
-    author: 'KCA Editorial Team',
-    date: 'Featured article',
-    readTime: '5 min read',
-  },
-  {
-    id: 2,
-    category: 'Media',
-    title: 'The Changing Landscape of Digital Journalism',
-    excerpt:
-      'How technology is transforming newsrooms, storytelling and the relationship between journalists and their audiences.',
-    author: 'KCA Editorial Team',
-    date: 'Featured article',
-    readTime: '4 min read',
-  },
-  {
-    id: 3,
-    category: 'Community',
-    title: 'Building Stronger Connections Among Correspondents',
-    excerpt:
-      'Why collaboration, shared knowledge and professional networks matter in the journalism community.',
-    author: 'KCA Editorial Team',
-    date: 'Featured article',
-    readTime: '3 min read',
-  },
-];
 
 function Blogs() {
   return (
@@ -76,7 +44,9 @@ function Blogs() {
             <h2>Latest articles</h2>
             <p>Explore perspectives from our community.</p>
           </div>
-          <span className="article-count">03 ARTICLES</span>
+          <span className="article-count">
+            {String(articles.length).padStart(2, '0')} ARTICLES
+          </span>
         </div>
 
         <div className="articles-list">
@@ -87,15 +57,31 @@ function Blogs() {
                 <span className="article-date">{article.date}</span>
               </div>
 
-              <h3>{article.title}</h3>
+              <h3>
+                <Link
+                  to={`/blogs/${article.slug}`}
+                  className="article-title-link"
+                >
+                  {article.title}
+                </Link>
+              </h3>
+
               <p className="article-excerpt">{article.excerpt}</p>
 
               <div className="article-card-footer">
                 <span className="article-author">{article.author}</span>
+
                 <span className="article-read-time">
                   <FiClock /> {article.readTime}
                 </span>
               </div>
+
+              <Link
+                to={`/blogs/${article.slug}`}
+                className="read-article-link"
+              >
+                Read article <FiArrowUpRight />
+              </Link>
             </article>
           ))}
         </div>
@@ -109,6 +95,7 @@ function Blogs() {
             community.
           </p>
         </div>
+
         <Link to="/contribute" className="contribute-link">
           Submit your article <FiArrowUpRight />
         </Link>

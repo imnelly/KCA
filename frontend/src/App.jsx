@@ -8,6 +8,7 @@ import Sidebar from './components/Sidebar';
 import RightSidebar from './components/RightSidebar';
 import Home from './pages/Home';
 import Blogs from './pages/Blogs';
+import ArticleDetails from './pages/ArticleDetails';
 import Explore from './pages/Explore';
 import Media from './pages/Media';
 import About from './pages/About';
@@ -48,6 +49,7 @@ function AppLayout() {
           <Route path="/" element={<Home />} />
           <Route path="/explore" element={<Explore />} />
           <Route path="/blogs" element={<Blogs />} />
+          <Route path="/blogs/:slug" element={<ArticleDetails />} />
           <Route path="/write-blog" element={<CreateBlog />} />
           <Route path="/media" element={<Media />} />
           <Route path="/bookmarks" element={<Bookmarks />} />
