@@ -74,10 +74,10 @@
     }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
     .floating-donate {
         right: 17px;
-        bottom: 82px;
+        bottom: calc(82px + env(safe-area-inset-bottom));
         padding: 14px;
     }
 

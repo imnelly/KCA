@@ -713,6 +713,10 @@
         max-height: 260px;
     }
 
+    .media-feature-image img {
+        min-height: 230px;
+    }
+
     .media-feature-content {
         padding: 25px;
     }
@@ -778,11 +782,19 @@
         padding: 24px 17px;
     }
 
+    .media-header h1 {
+        font-size: 26px;
+    }
+
     .media-feature {
         margin: 18px 17px 25px;
     }
 
     .media-feature-image {
+        min-height: 190px;
+    }
+
+    .media-feature-image img {
         min-height: 190px;
     }
 
@@ -807,8 +819,18 @@
         height: 210px;
     }
 
+    .media-section-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
     .media-section-heading h2 {
         font-size: 17px;
+    }
+
+    .media-active-filters {
+        align-items: flex-start;
+        flex-wrap: wrap;
     }
 }
 

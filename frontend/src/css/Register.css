@@ -361,6 +361,8 @@
 
 /* RESPONSIVE */
 
+/* RESPONSIVE */
+
 @media (max-width: 900px) {
     .register-page {
         grid-template-columns: 0.8fr 1.2fr;
@@ -386,14 +388,21 @@
 
     .register-form-section {
         min-height: 100vh;
-        padding: 30px 22px;
+        padding: 30px 20px;
+        align-items: flex-start;
+    }
+
+    .register-form-container {
+        max-width: 480px;
+        margin: 0 auto;
     }
 
     .register-mobile-brand {
         display: flex;
         flex-direction: column;
+        align-items: flex-start;
         gap: 7px;
-        margin-bottom: 40px;
+        margin-bottom: 38px;
         text-decoration: none;
     }
 
@@ -413,8 +422,78 @@
         letter-spacing: 1.2px;
     }
 
+    .register-heading {
+        margin-bottom: 25px;
+    }
+
     .register-heading h2 {
-        font-size: 32px;
+        font-size: 30px;
+    }
+
+    .register-heading p {
+        font-size: 12px;
+    }
+
+    .register-form {
+        gap: 17px;
+    }
+
+    .register-input-wrapper {
+        height: 50px;
+        padding: 0 12px;
+    }
+
+    .register-interest-options {
+        gap: 8px;
+    }
+
+    .register-interest-option {
+        padding: 9px;
+        font-size: 10px;
+    }
+
+    .register-membership-note {
+        padding: 12px;
+    }
+
+    .register-submit {
+        width: 100%;
+    }
+
+    .register-login {
+        line-height: 1.7;
+    }
+
+    .register-reader-note {
+        padding: 13px;
+    }
+
+    .register-footer {
+        line-height: 1.6;
+    }
+}
+
+@media (max-width: 380px) {
+    .register-form-section {
+        padding: 24px 14px;
+    }
+
+    .register-mobile-brand {
+        margin-bottom: 32px;
+    }
+
+    .register-heading h2 {
+        font-size: 27px;
+    }
+
+    .register-interest-option {
+        font-size: 9px;
+        padding: 8px;
+    }
+
+    .register-membership-note p,
+    .register-reader-note p {
+        font-size: 10px;
     }
 }
 

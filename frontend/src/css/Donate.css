@@ -356,13 +356,24 @@
 
 /* Responsive */
 
+/* Responsive */
+
 @media (max-width: 850px) {
     .donate-hero {
         grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .donate-hero-content {
+        max-width: 600px;
     }
 
     .donate-hero-image {
         height: 260px;
+    }
+
+    .donate-area-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -372,11 +383,29 @@
     }
 
     .donate-hero-content h1 {
-        font-size: 32px;
+        font-size: clamp(29px, 8vw, 34px);
+        line-height: 1.2;
+    }
+
+    .donate-hero-content p {
+        font-size: 12px;
+    }
+
+    .donate-primary-link {
+        justify-content: center;
+        width: 100%;
     }
 
     .donate-hero-image {
-        height: 220px;
+        height: 210px;
+    }
+
+    .donate-image-caption {
+        right: 9px;
+        bottom: 9px;
+        left: 9px;
+        padding: 10px;
+        font-size: 9px;
     }
 
     .donate-intro {
@@ -385,13 +414,18 @@
     }
 
     .donate-intro-icon {
-        width: 40px;
-        height: 40px;
-        font-size: 18px;
+        width: 38px;
+        height: 38px;
+        font-size: 17px;
     }
 
     .donate-intro h2 {
-        font-size: 22px;
+        font-size: 21px;
+        line-height: 1.35;
+    }
+
+    .donate-intro p {
+        font-size: 11px;
     }
 
     .donate-areas,
@@ -399,13 +433,18 @@
         padding: 35px 17px;
     }
 
-    .donate-area-grid {
-        grid-template-columns: 1fr;
-    }
-
     .donate-section-heading h2,
     .donation-details-heading h2 {
         font-size: 22px;
+        line-height: 1.35;
+    }
+
+    .donate-area-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .donate-area-card {
+        padding: 19px;
     }
 
     .donation-payment-card {
@@ -420,6 +459,15 @@
 
     .payment-detail-row strong {
         text-align: left;
+        overflow-wrap: anywhere;
+    }
+
+    .payment-notice {
+        padding: 11px;
+    }
+
+    .donation-alternative {
+        padding: 15px;
     }
 
     .donate-cta {
@@ -428,5 +476,48 @@
 
     .donate-cta h2 {
         font-size: 23px;
+        line-height: 1.35;
+    }
+
+    .donate-cta p {
+        font-size: 11px;
+    }
+
+    .donate-cta a {
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .donate-hero,
+    .donate-intro,
+    .donate-areas,
+    .donation-details,
+    .donate-cta {
+        padding-right: 13px;
+        padding-left: 13px;
+    }
+
+    .donate-hero-content h1 {
+        font-size: 29px;
+    }
+
+    .donate-intro {
+        gap: 10px;
+    }
+
+    .donate-intro-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .donate-intro h2 {
+        font-size: 19px;
+    }
+
+    .donation-payment-card {
+        padding: 14px;
     }
 }

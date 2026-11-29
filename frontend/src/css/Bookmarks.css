@@ -123,27 +123,91 @@
     transform: translateY(-2px);
 }
 
+/* RESPONSIVE */
+
 @media (max-width: 600px) {
     .bookmarks-header {
-        padding: 27px 18px;
+        padding: 25px 17px;
+        gap: 12px;
     }
 
     .bookmarks-header h1 {
-        font-size: 25px;
+        font-size: 26px;
+    }
+
+    .bookmarks-header p {
+        font-size: 12px;
+    }
+
+    .bookmarks-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1px;
     }
 
     .bookmarks-header-icon {
-        width: 45px;
-        height: 45px;
-        font-size: 20px;
+        width: 43px;
+        height: 43px;
+        font-size: 19px;
+        border-radius: 12px;
     }
 
     .bookmarks-section-heading {
-        padding: 22px 18px 15px;
+        padding: 22px 17px 15px;
+    }
+
+    .bookmarks-section-heading h2 {
+        font-size: 17px;
+    }
+
+    .bookmarks-section-heading p {
+        font-size: 12px;
     }
 
     .bookmarks-empty {
-        margin: 45px auto;
-        padding: 20px;
+        margin: 40px auto;
+        padding: 20px 17px;
+    }
+
+    .bookmarks-empty h3 {
+        font-size: 19px;
+    }
+
+    .bookmarks-empty p {
+        font-size: 12px;
+    }
+
+    .bookmarks-explore-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    .bookmarks-header {
+        padding: 22px 13px;
+    }
+
+    .bookmarks-header h1 {
+        font-size: 24px;
+    }
+
+    .bookmarks-header-icon {
+        width: 39px;
+        height: 39px;
+    }
+
+    .bookmarks-section-heading {
+        padding-right: 13px;
+        padding-left: 13px;
+    }
+
+    .bookmarks-empty {
+        padding-right: 13px;
+        padding-left: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bookmarks-explore-button {
+        transition: none;
     }
 }

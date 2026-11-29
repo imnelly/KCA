@@ -48,7 +48,6 @@
 @media (max-width: 700px) {
     .app-layout {
         display: block;
-        padding-bottom: 65px;
     }
 
     .main-layout {

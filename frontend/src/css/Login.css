@@ -321,6 +321,8 @@
 
 /* RESPONSIVE */
 
+/* RESPONSIVE */
+
 @media (max-width: 900px) {
     .login-page {
         grid-template-columns: 0.8fr 1.2fr;
@@ -346,14 +348,21 @@
 
     .login-form-section {
         min-height: 100vh;
-        padding: 35px 24px;
+        padding: 30px 20px;
+        align-items: flex-start;
+    }
+
+    .login-form-container {
+        max-width: 480px;
+        margin: 0 auto;
     }
 
     .login-mobile-brand {
         display: flex;
         flex-direction: column;
+        align-items: flex-start;
         gap: 7px;
-        margin-bottom: 55px;
+        margin-bottom: 42px;
         text-decoration: none;
     }
 
@@ -373,8 +382,64 @@
         letter-spacing: 1.2px;
     }
 
+    .login-heading {
+        margin-bottom: 28px;
+    }
+
     .login-heading h2 {
-        font-size: 34px;
+        font-size: 32px;
+    }
+
+    .login-heading p {
+        font-size: 12px;
+    }
+
+    .login-form {
+        gap: 19px;
+    }
+
+    .login-input-wrapper {
+        height: 52px;
+    }
+
+    .login-submit {
+        width: 100%;
+    }
+
+    .login-reader-note {
+        margin-top: 25px;
+        padding: 13px;
+    }
+
+    .login-security {
+        margin-top: 25px;
+    }
+
+    .login-footer {
+        margin-top: 27px;
+        line-height: 1.6;
+    }
+}
+
+@media (max-width: 380px) {
+    .login-form-section {
+        padding: 25px 14px;
+    }
+
+    .login-mobile-brand {
+        margin-bottom: 35px;
+    }
+
+    .login-heading h2 {
+        font-size: 29px;
+    }
+
+    .login-password-heading a {
+        font-size: 10px;
+    }
+
+    .login-reader-note p {
+        font-size: 10px;
     }
 }
 

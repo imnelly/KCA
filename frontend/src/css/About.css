@@ -444,9 +444,12 @@
 
 /* Responsive */
 
+/* Responsive */
+
 @media (max-width: 850px) {
     .about-hero {
         grid-template-columns: 1fr;
+        gap: 25px;
     }
 
     .about-hero-image {
@@ -456,11 +459,16 @@
     .about-story,
     .about-formation {
         grid-template-columns: 1fr;
+        gap: 25px;
     }
 
     .about-story-image,
     .formation-image {
         height: 270px;
+    }
+
+    .about-reach {
+        align-items: flex-start;
     }
 }
 
@@ -470,12 +478,32 @@
     }
 
     .about-hero-content h1 {
-        font-size: 32px;
+        font-size: clamp(28px, 8vw, 32px);
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    .about-hero-content p {
+        font-size: 12px;
+    }
+
+    .about-hero-image {
+        height: 220px;
+    }
+
+    .about-image-caption {
+        font-size: 9px;
+        padding: 10px;
     }
 
     .about-stats {
-        grid-template-columns: repeat(2, 1fr);
-        padding: 17px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 14px 10px;
+    }
+
+    .about-stat {
+        min-width: 0;
+        padding: 15px 7px;
     }
 
     .about-stat:nth-child(2) {
@@ -486,9 +514,23 @@
         border-bottom: 1px solid var(--border);
     }
 
+    .about-stat strong {
+        font-size: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .about-stat span {
+        font-size: 9px;
+    }
+
     .about-story,
     .about-formation {
         padding: 35px 17px;
+    }
+
+    .about-story-image,
+    .formation-image {
+        height: 220px;
     }
 
     .about-story-content h2,
@@ -497,23 +539,55 @@
         font-size: 23px;
     }
 
+    .about-story-content p,
+    .formation-content p,
+    .about-reach p {
+        font-size: 12px;
+    }
+
     .about-purpose,
     .about-initiatives {
         padding: 35px 17px;
     }
 
     .about-objectives {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about-objective-card {
+        padding: 18px;
     }
 
     .about-reach {
         flex-direction: column;
         align-items: stretch;
+        gap: 22px;
         padding: 35px 17px;
     }
 
     .reach-highlight {
         align-self: flex-start;
+        width: 100%;
+        max-width: 220px;
+    }
+
+    .initiative-card {
+        gap: 10px;
+        padding: 15px;
+    }
+
+    .initiative-details h3 {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .initiative-details p {
+        font-size: 10px;
+    }
+
+    .all-initiatives-link {
+        align-items: flex-start;
+        line-height: 1.6;
     }
 
     .about-cta {
@@ -522,5 +596,46 @@
 
     .about-cta h2 {
         font-size: 23px;
+    }
+
+    .about-cta p {
+        font-size: 11px;
+    }
+
+    .about-cta a {
+        justify-content: center;
+        width: 100%;
+        padding: 13px 12px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .about-hero,
+    .about-story,
+    .about-formation,
+    .about-purpose,
+    .about-initiatives,
+    .about-reach,
+    .about-cta {
+        padding-right: 13px;
+        padding-left: 13px;
+    }
+
+    .about-hero-content h1 {
+        font-size: 28px;
+    }
+
+    .about-hero-image {
+        height: 190px;
+    }
+
+    .about-stat strong {
+        font-size: 13px;
+    }
+
+    .about-section-heading h2 {
+        font-size: 22px;
     }
 }
