@@ -18,6 +18,7 @@ import FloatingDonate from './components/FloatingDonate';
 import Contribute from './pages/Contribute';
 import Bookmarks from './pages/Bookmarks';
 import { BookmarkProvider } from './context/BookmarkContext';
+import NotFound from './pages/NotFound';
 
 import './css/App.css';
 
@@ -59,6 +60,7 @@ function AppLayout() {
           <Route path="/register" element={<Register />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/contribute" element={<Contribute />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
 
