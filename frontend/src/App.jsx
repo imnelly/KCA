@@ -6,6 +6,7 @@ import Login from './pages/Login';
 import ForgotPassword from './pages/ForgotPassword';
 import Sidebar from './components/Sidebar';
 import RightSidebar from './components/RightSidebar';
+import MobileBottomNav from './components/MobileBottomNav';
 import Home from './pages/Home';
 import Blogs from './pages/Blogs';
 import ArticleDetails from './pages/ArticleDetails';
@@ -57,9 +58,9 @@ function AppLayout() {
         </Routes>
       </div>
 
-      {!isAuthPage && <RightSidebar />}
-
-      {!isAuthPage && <FloatingDonate />}
+{!isAuthPage && <RightSidebar />}
+{!isAuthPage && <MobileBottomNav />}
+{!isAuthPage && <FloatingDonate />}
 
     </div>
   );
