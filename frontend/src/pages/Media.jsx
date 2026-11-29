@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+
+import { useEffect, useMemo, useState } from 'react';
 import {
   FiSearch,
   FiImage,
@@ -7,6 +8,9 @@ import {
   FiCalendar,
   FiArrowUpRight,
   FiX,
+  FiChevronLeft,
+  FiChevronRight,
+  FiMaximize2,
 } from 'react-icons/fi';
 
 import '../css/Media.css';
@@ -21,7 +25,7 @@ const mediaItems = [
     type: 'Photo',
     date: 'November 2026',
     image:
-      'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=1000',
+      'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=1400',
   },
   {
     id: 2,
@@ -32,7 +36,7 @@ const mediaItems = [
     type: 'Photo',
     date: 'October 2026',
     image:
-      'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000',
+      'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1400',
   },
   {
     id: 3,
@@ -43,7 +47,8 @@ const mediaItems = [
     type: 'Video',
     date: 'October 2026',
     image:
-      'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1000',
+      'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1400',
+    videoUrl: null,
   },
   {
     id: 4,
@@ -54,7 +59,7 @@ const mediaItems = [
     type: 'Photo',
     date: 'September 2026',
     image:
-      'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1000',
+      'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1400',
   },
   {
     id: 5,
@@ -65,7 +70,8 @@ const mediaItems = [
     type: 'Video',
     date: 'September 2026',
     image:
-      'https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=1000',
+      'https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=1400',
+    videoUrl: null,
   },
   {
     id: 6,
@@ -76,7 +82,7 @@ const mediaItems = [
     type: 'Photo',
     date: 'August 2026',
     image:
-      'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=1000',
+      'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=1400',
   },
 ];
 
@@ -92,6 +98,7 @@ function Media() {
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
   const [activeType, setActiveType] = useState('All');
+  const [activeMedia, setActiveMedia] = useState(null);
 
   const filteredMedia = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -112,6 +119,45 @@ function Media() {
       return matchesCategory && matchesType && matchesSearch;
     });
   }, [search, activeCategory, activeType]);
+
+  const activeIndex = activeMedia
+    ? filteredMedia.findIndex((item) => item.id === activeMedia.id)
+    : -1;
+
+  const showPrevious = () => {
+    if (activeIndex < 0 || filteredMedia.length < 2) return;
+
+    const previousIndex =
+      (activeIndex - 1 + filteredMedia.length) % filteredMedia.length;
+
+    setActiveMedia(filteredMedia[previousIndex]);
+  };
+
+  const showNext = () => {
+    if (activeIndex < 0 || filteredMedia.length < 2) return;
+
+    const nextIndex = (activeIndex + 1) % filteredMedia.length;
+
+    setActiveMedia(filteredMedia[nextIndex]);
+  };
+
+  useEffect(() => {
+    if (!activeMedia) return;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setActiveMedia(null);
+      if (event.key === 'ArrowLeft') showPrevious();
+      if (event.key === 'ArrowRight') showNext();
+    };
+
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [activeMedia, activeIndex, filteredMedia]);
 
   const clearFilters = () => {
     setSearch('');
@@ -203,9 +249,7 @@ function Media() {
               <button
                 type="button"
                 key={category}
-                className={
-                  activeCategory === category ? 'active' : ''
-                }
+                className={activeCategory === category ? 'active' : ''}
                 onClick={() => setActiveCategory(category)}
               >
                 {category}
@@ -221,6 +265,7 @@ function Media() {
             >
               All media
             </button>
+
             <button
               type="button"
               className={activeType === 'Photo' ? 'active' : ''}
@@ -228,6 +273,7 @@ function Media() {
             >
               <FiImage /> Photos
             </button>
+
             <button
               type="button"
               className={activeType === 'Video' ? 'active' : ''}
@@ -240,9 +286,7 @@ function Media() {
 
         {(search || activeCategory !== 'All' || activeType !== 'All') && (
           <div className="media-active-filters">
-            <span>
-              Showing {filteredMedia.length} matching items
-            </span>
+            <span>Showing {filteredMedia.length} matching items</span>
             <button type="button" onClick={clearFilters}>
               Clear filters <FiX />
             </button>
@@ -253,24 +297,35 @@ function Media() {
           {filteredMedia.length > 0 ? (
             filteredMedia.map((item) => (
               <article className="media-card" key={item.id}>
-                <div className="media-card-image">
-                  <img src={item.image} alt={item.title} loading="lazy" />
+                <button
+                  type="button"
+                  className="media-card-open"
+                  onClick={() => setActiveMedia(item)}
+                  aria-label={`Open ${item.title}`}
+                >
+                  <div className="media-card-image">
+                    <img src={item.image} alt={item.title} loading="lazy" />
 
-                  <span className="media-card-category">
-                    {item.category}
-                  </span>
-
-                  {item.type === 'Video' && (
-                    <span className="media-play-icon">
-                      <FiPlay />
+                    <span className="media-card-category">
+                      {item.category}
                     </span>
-                  )}
 
-                  <span className="media-type-label">
-                    {item.type === 'Video' ? <FiVideo /> : <FiImage />}
-                    {item.type}
-                  </span>
-                </div>
+                    {item.type === 'Video' && (
+                      <span className="media-play-icon">
+                        <FiPlay />
+                      </span>
+                    )}
+
+                    <span className="media-type-label">
+                      {item.type === 'Video' ? <FiVideo /> : <FiImage />}
+                      {item.type}
+                    </span>
+
+                    <span className="media-view-icon">
+                      <FiMaximize2 />
+                    </span>
+                  </div>
+                </button>
 
                 <div className="media-card-content">
                   <span className="media-card-date">
@@ -296,6 +351,92 @@ function Media() {
           )}
         </div>
       </section>
+
+      {activeMedia && (
+        <div
+          className="media-viewer-overlay"
+          onClick={() => setActiveMedia(null)}
+          role="presentation"
+        >
+          <div
+            className="media-viewer"
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeMedia.title}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="media-viewer-close"
+              onClick={() => setActiveMedia(null)}
+              aria-label="Close media viewer"
+            >
+              <FiX />
+            </button>
+
+            {filteredMedia.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  className="media-viewer-nav media-viewer-previous"
+                  onClick={showPrevious}
+                  aria-label="Previous media"
+                >
+                  <FiChevronLeft />
+                </button>
+
+                <button
+                  type="button"
+                  className="media-viewer-nav media-viewer-next"
+                  onClick={showNext}
+                  aria-label="Next media"
+                >
+                  <FiChevronRight />
+                </button>
+              </>
+            )}
+
+            <div className="media-viewer-visual">
+              {activeMedia.type === 'Video' && activeMedia.videoUrl ? (
+                <video
+                  src={activeMedia.videoUrl}
+                  controls
+                  autoPlay
+                  className="media-viewer-video"
+                />
+              ) : (
+                <img
+                  src={activeMedia.image}
+                  alt={activeMedia.title}
+                  className="media-viewer-image"
+                />
+              )}
+
+              {activeMedia.type === 'Video' && !activeMedia.videoUrl && (
+                <div className="media-video-unavailable">
+                  <FiVideo />
+                  <strong>Video coming soon</strong>
+                  <span>
+                    The video file has not been added to this gallery yet.
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <div className="media-viewer-caption">
+              <div>
+                <span>{activeMedia.category} · {activeMedia.date}</span>
+                <h2>{activeMedia.title}</h2>
+                <p>{activeMedia.description}</p>
+              </div>
+
+              <span className="media-viewer-count">
+                {activeIndex + 1} / {filteredMedia.length}
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
