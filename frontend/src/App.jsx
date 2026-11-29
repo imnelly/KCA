@@ -15,6 +15,8 @@ import Donate from './pages/Donate';
 import CreateBlog from './pages/CreateBlog';
 import FloatingDonate from './components/FloatingDonate';
 import Contribute from './pages/Contribute';
+import Bookmarks from './pages/Bookmarks';
+import { BookmarkProvider } from './context/BookmarkContext';
 
 import './css/App.css';
 
@@ -48,7 +50,7 @@ function AppLayout() {
           <Route path="/blogs" element={<Blogs />} />
           <Route path="/write-blog" element={<CreateBlog />} />
           <Route path="/media" element={<Media />} />
-          <Route path="/bookmarks" element={<Placeholder title="Bookmarks" />} />
+          <Route path="/bookmarks" element={<Bookmarks />} />
           <Route path="/about" element={<About />} />
           <Route path="/donate" element={<Donate />} />
           <Route path="/login" element={<Login />} />
@@ -69,7 +71,9 @@ function AppLayout() {
 function App() {
   return (
     <BrowserRouter>
-      <AppLayout />
+            <BookmarkProvider>
+        <AppLayout />
+      </BookmarkProvider>
     </BrowserRouter>
   );
 }

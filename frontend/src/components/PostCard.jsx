@@ -9,12 +9,15 @@ import {
   FiCheckCircle,
 } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
+import { useBookmarks } from '../context/BookmarkContext';
 import '../css/PostCard.css';
 
 function PostCard({ post }) {
   const [liked, setLiked] = useState(false);
-  const [saved, setSaved] = useState(false);
   const [shareMessage, setShareMessage] = useState('');
+
+  const { isBookmarked, toggleBookmark } = useBookmarks();
+  const saved = isBookmarked(post.id);
 
   const handleShare = async () => {
     const postUrl = `${window.location.origin}/posts/${post.id}`;
@@ -114,7 +117,7 @@ function PostCard({ post }) {
         <button
           type="button"
           className={`action-button ${saved ? 'saved' : ''}`}
-          onClick={() => setSaved((previous) => !previous)}
+          onClick={() => toggleBookmark(post)}
           aria-label={saved ? 'Remove bookmark' : 'Bookmark post'}
           aria-pressed={saved}
         >
