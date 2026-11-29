@@ -1,6 +1,7 @@
 
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 
+import Register from './pages/Register';
 import Login from './pages/Login';
 import Sidebar from './components/Sidebar';
 import RightSidebar from './components/RightSidebar';
@@ -50,7 +51,7 @@ function AppLayout() {
           <Route path="/about" element={<About />} />
           <Route path="/donate" element={<Donate />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Placeholder title="Become a Contributor" />} />
+          <Route path="/register" element={<Register />} />
           <Route path="/forgot-password" element={<Placeholder title="Reset Password" />} />
           <Route path="/contribute" element={<Contribute />} />
         </Routes>
