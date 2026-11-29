@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 
 import Register from './pages/Register';
 import Login from './pages/Login';
+import ForgotPassword from './pages/ForgotPassword';
 import Sidebar from './components/Sidebar';
 import RightSidebar from './components/RightSidebar';
 import Home from './pages/Home';
@@ -52,7 +53,7 @@ function AppLayout() {
           <Route path="/donate" element={<Donate />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route path="/forgot-password" element={<Placeholder title="Reset Password" />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/contribute" element={<Contribute />} />
         </Routes>
       </div>
