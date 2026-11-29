@@ -85,19 +85,19 @@ function Home() {
           <p>Have a story worth sharing?</p>
 
           <div className="create-options">
-            <Link to="/login">
+            <Link to="/contribute">
               <FiImage />
               <span>Photo</span>
             </Link>
 
-            <Link to="/login">
+            <Link to="/contribute">
               <FiVideo />
               <span>Video</span>
             </Link>
           </div>
         </div>
 
-        <Link to="/login" className="write-button">
+        <Link to="/contribute" className="write-button">
           <FiEdit3 />
           <span>Write</span>
         </Link>

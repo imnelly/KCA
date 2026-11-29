@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import {
   FiArrowUpRight,
   FiCalendar,
@@ -313,9 +314,9 @@ function About() {
           professional growth and welfare of media correspondents.
         </p>
 
-        <a href="/register">
-          Become part of KCA <FiArrowUpRight />
-        </a>
+        <Link to="/contribute">
+          Become part of the community <FiArrowUpRight />
+        </Link>
       </section>
     </main>
   );

@@ -1,6 +1,7 @@
 
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 
+import Login from './pages/Login';
 import Sidebar from './components/Sidebar';
 import RightSidebar from './components/RightSidebar';
 import Home from './pages/Home';
@@ -11,6 +12,7 @@ import About from './pages/About';
 import Donate from './pages/Donate';
 import CreateBlog from './pages/CreateBlog';
 import FloatingDonate from './components/FloatingDonate';
+import Contribute from './pages/Contribute';
 
 import './css/App.css';
 
@@ -24,28 +26,40 @@ function Placeholder({ title }) {
 }
 
 function AppLayout() {
-  return (
-    <div className="app-layout">
-      <Sidebar />
+  const location = useLocation();
 
-      <div className="main-layout">
+  const isAuthPage = [
+    '/login',
+    '/register',
+    '/forgot-password',
+  ].includes(location.pathname);
+
+  return (
+    <div className={isAuthPage ? 'auth-layout' : 'app-layout'}>
+
+      {!isAuthPage && <Sidebar />}
+
+      <div className={isAuthPage ? 'auth-main-layout' : 'main-layout'}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/explore" element={<Explore />} />
           <Route path="/blogs" element={<Blogs />} />
           <Route path="/write-blog" element={<CreateBlog />} />
-          <Route path="/media" element={<Media Gallery />} />
+          <Route path="/media" element={<Media />} />
           <Route path="/bookmarks" element={<Placeholder title="Bookmarks" />} />
-          <Route path="/about" element={<About KCA />} />
-          <Route path="/donate" element={<Donate KCA />} />
-          <Route path="/login" element={<Placeholder title="Welcome Back" />} />
-          <Route path="/register" element={<Placeholder title="Join KCA" />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/donate" element={<Donate />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Placeholder title="Become a Contributor" />} />
+          <Route path="/forgot-password" element={<Placeholder title="Reset Password" />} />
+          <Route path="/contribute" element={<Contribute />} />
         </Routes>
       </div>
 
-      <RightSidebar />
+      {!isAuthPage && <RightSidebar />}
 
-      <FloatingDonate />
+      {!isAuthPage && <FloatingDonate />}
+
     </div>
   );
 }

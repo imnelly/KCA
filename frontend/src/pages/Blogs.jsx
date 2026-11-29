@@ -50,7 +50,7 @@ function Blogs() {
           </p>
         </div>
 
-        <Link to="/write-blog" className="write-blog-button">
+        <Link to="/contribute" className="write-blog-button">
           <FiEdit3 />
           Write an article
         </Link>
@@ -64,7 +64,7 @@ function Blogs() {
             KCA provides a platform for members and contributors to share
             ideas, experiences and perspectives on journalism and society.
           </p>
-          <Link to="/write-blog" className="feature-link">
+          <Link to="/contribute" className="feature-link">
             Contribute an article <FiArrowUpRight />
           </Link>
         </div>
@@ -109,7 +109,7 @@ function Blogs() {
             community.
           </p>
         </div>
-        <Link to="/write-blog" className="contribute-link">
+        <Link to="/contribute" className="contribute-link">
           Submit your article <FiArrowUpRight />
         </Link>
       </section>
