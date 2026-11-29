@@ -1,15 +1,35 @@
 
-import { FiArrowUpRight, FiUsers } from 'react-icons/fi';
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { FiArrowUpRight, FiUsers, FiSearch } from 'react-icons/fi';
+import { Link, useNavigate } from 'react-router-dom';
 import '../css/RightSidebar.css';
 
 function RightSidebar() {
+  const [searchQuery, setSearchQuery] = useState('');
+  const navigate = useNavigate();
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+
+    const query = searchQuery.trim();
+
+    if (!query) return;
+
+    navigate(`/search?q=${encodeURIComponent(query)}`);
+  };
+
   return (
     <aside className="right-sidebar">
 
-      <div className="right-search">
-        <input type="search" placeholder="Search KCA..." />
-      </div>
+      <form className="right-search" onSubmit={handleSearch}>
+        <FiSearch />
+        <input
+          type="search"
+          placeholder="Search KCA..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+        />
+      </form>
 
       <section className="right-panel about-panel">
         <h3>About KCA</h3>

@@ -17,19 +17,11 @@ import CreateBlog from './pages/CreateBlog';
 import FloatingDonate from './components/FloatingDonate';
 import Contribute from './pages/Contribute';
 import Bookmarks from './pages/Bookmarks';
+import Search from './pages/Search';
 import { BookmarkProvider } from './context/BookmarkContext';
 import NotFound from './pages/NotFound';
 
 import './css/App.css';
-
-function Placeholder({ title }) {
-  return (
-    <main className="placeholder-page">
-      <h1>{title}</h1>
-      <p>This section is currently under development.</p>
-    </main>
-  );
-}
 
 function AppLayout() {
   const location = useLocation();
@@ -54,6 +46,7 @@ function AppLayout() {
           <Route path="/write-blog" element={<CreateBlog />} />
           <Route path="/media" element={<Media />} />
           <Route path="/bookmarks" element={<Bookmarks />} />
+          <Route path="/search" element={<Search />} />
           <Route path="/about" element={<About />} />
           <Route path="/donate" element={<Donate />} />
           <Route path="/login" element={<Login />} />
@@ -75,7 +68,7 @@ function AppLayout() {
 function App() {
   return (
     <BrowserRouter>
-            <BookmarkProvider>
+      <BookmarkProvider>
         <AppLayout />
       </BookmarkProvider>
     </BrowserRouter>
